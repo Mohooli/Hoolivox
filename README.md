@@ -1,50 +1,40 @@
-# HooliVox — All-in-One Vocal Chain (VST3 for FL Studio)
+# HooliVox — Studio Vocal Chain (VST3 for FL Studio)
 
-One plugin on your vocal mixer track that covers the whole chain:
+One plugin on your vocal track with a full professional chain. Every module has its own page of fine controls and an on/off switch.
 
-**Input → Noise Gate → Low Cut → Auto-Tune → De-Esser → Tone EQ → Compressor → Saturation → Doubler → Tempo Delay → Reverb → Output**
+**Signal flow:** Input → Gate/Expander → High/Low-Pass Filters → Auto-Tune → 6-Band EQ → De-Esser → Compressor 1 (FET) → Compressor 2 (Opto) → Harshness Tamer → Saturation → Exciter → Doubler & Width → Delay → Reverb → Output & Limiter
 
-## Presets (top dropdown, also in FL's preset menu)
-| Preset | Sound |
+## Modules
+| Module | Controls |
 |---|---|
-| Clean Vocal (Start Here) | Natural polish, tune off |
-| Drake Style – Smooth & Moody | Natural-speed tune, warm/dark top end, 1/4 delay, big dark reverb |
-| Travis Style – Hard Tune & Space | 0 ms hard tune, saturation, wide doubler, ping-pong 1/8 dotted delay, huge reverb |
-| Don Toliver Style – Bright & Melodic | Fast tune, lots of air, wide chorus-y doubler, bright plate-style space |
-| Future Style – Dark Hard Tune | Instant robotic tune, darker top, gritty, 1/4 echo, big dark reverb |
-| Young Thug Style – Wild & Bright | Near-instant tune, bright and forward, squashed, ping-pong 1/8 |
-| Lil Uzi Style – Bright & Bouncy | Hard tune, lots of air, very wide, 1/8 dotted ping-pong, bright space |
-| Ad-Libs – Thin & Wide | Heavy low cut, squashed, wide, 1/16 delay |
-| Hard Auto-Tune Only | Just the tune, nothing else |
+| Input | Gain, phase invert |
+| Gate / Expander | Threshold, range, attack, hold, release |
+| Filters | High-pass 20–600 Hz with 12/24/36/48 dB slopes, low-pass |
+| Auto-Tune | Key, scale, retune speed, amount, humanize, transpose, fine tune (cents) |
+| EQ | Low shelf, 4 parametric bands, high shelf, with a draggable curve (scroll on a point to change Q) |
+| De-Esser | Split-band, frequency, threshold, max reduction, LISTEN |
+| Comp 1 (FET) | Fast peak compressor: threshold, ratio, attack, release, knee, makeup, parallel mix |
+| Comp 2 (Opto) | Smooth RMS leveler with program-dependent release: threshold, ratio, attack, release, makeup, mix |
+| Harshness Tamer | Dynamic EQ cut: frequency, width, threshold, max cut |
+| Saturation | Tape / Tube / Transistor, 2x oversampled, drive, tone, mix (level-compensated) |
+| Exciter | Adds high harmonics above a set frequency |
+| Doubler & Width | Amount, detune, spread, mid/side stereo width |
+| Delay | BPM sync or free ms, feedback, ping-pong, high/low-pass on repeats, ducking |
+| Reverb | Size, darkness, pre-delay, width, high/low-pass, ducking |
+| Output | Gain, look-ahead limiter with ceiling |
 
-Presets never change your **Key/Scale**, so set those once for the beat.
+**Workflow:** Quick Controls strip, live IN/OUT and gain-reduction meters, a singing/target note display, resizable window, SHIFT+drag for micro adjustments, double-click to reset, click a value to type it.
 
-## Quick start in FL Studio
-1. Route your vocal to a mixer insert, put **HooliVox** in a slot.
-2. Set **Key** + **Scale** to match the beat (most trap beats: minor). Turn **AUTO-TUNE** on.
-3. Pick a preset. Adjust **Input** so the COMP (GR) meter moves a few dB on loud words.
-4. Tweak: **Speed** 0 ms = robotic, 30–60 ms = natural. **Air** for shine, **Darkness** for moodier reverb.
-5. Delay syncs to your project BPM automatically.
+## Presets
+Factory: Clean Vocal, Drake Style, Travis Style, Don Toliver Style, Future Style, Young Thug Style, Lil Uzi Style, R&B Smooth Lead, Background Stack, Ad-Libs, Hard Auto-Tune Only. They're volume-matched, so switching presets doesn't just make things louder.
 
-The SINGING / TARGET display shows which note you hit and where it's being pulled.
+**SAVE** stores your own presets (they show under "MY PRESETS"). **COMPARE** switches between two settings (A/B). Presets never change your Key/Scale.
 
-## Getting the .vst3 file (no coding needed)
-1. Create a free GitHub account, make a new repository, and upload everything in this folder.
-2. Open the **Actions** tab — the "Build HooliVox" job starts automatically (~10 min).
-3. When it's green, open the run and download **HooliVox-Windows-VST3** (or Mac).
-4. Unzip and copy `HooliVox.vst3` to `C:\Program Files\Common Files\VST3\`
-   (Mac: `/Library/Audio/Plug-Ins/VST3/`).
-5. In FL Studio: **Options → Manage plugins → Find plugins**, then star HooliVox so it shows in your effects list.
-
-### Building locally instead
-Windows: install Visual Studio 2022 (with "Desktop development with C++") and CMake, then in this folder:
-```
-cmake -B build -G "Visual Studio 17 2022" -A x64
-cmake --build build --config Release
-```
-JUCE is downloaded automatically. The plugin lands in `build/HooliVox_artefacts/Release/VST3/`.
+## Install
+1. Open the **Actions** tab → latest green **Build HooliVox** run → download **HooliVox-Windows-VST3**.
+2. Unzip and copy **HooliVox.vst3** to **C:\Program Files\Common Files\VST3**.
+3. FL Studio: **Options → Manage plugins → Find plugins**, then star HooliVox.
 
 ## Notes
-- The auto-tune adds roughly 12–15 ms of delay while it's on. If you're tracking live and it feels late, record with it off, then turn it on for mixing.
-- The artist presets are a starting point for the *style* (tune speed, tone, space). The rest of that sound comes from the voice, the beat, and the performance.
-- Built with JUCE (GPLv3 / JUCE licence). For personal use you're fine. To sell it, you'd need a JUCE commercial licence or a GPL release.
+- Latency: about 2 ms (look-ahead limiter + oversampling), reported to FL so it's compensated automatically. Auto-Tune adds about 12–15 ms more while it's on.
+- Built with JUCE. For personal use you're fine; to sell it you'd need a JUCE commercial licence or a GPL release.
